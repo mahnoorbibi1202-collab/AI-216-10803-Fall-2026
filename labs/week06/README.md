@@ -125,7 +125,7 @@ Named columns make data easier to understand and avoid unexplained numbers in fo
 
 A copy protects the original data from unwanted changes.
 
-Concepts Used
+### Concepts Used
 
 - Pandas DataFrame
 - ".str.strip()"
