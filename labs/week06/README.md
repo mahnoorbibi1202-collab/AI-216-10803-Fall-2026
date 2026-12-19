@@ -135,3 +135,53 @@ A copy protects the original data from unwanted changes.
 - Vectorization
 - ".assign()"
 - ".copy()"
+
+### Task 6 — Basic Data-Quality Inspection
+
+### Part A — Audit the Original Data
+
+### The program checks:
+
+1. Total number of records.
+2. Missing values in each column using ".isna().sum()".
+3. Exact duplicate rows using ".duplicated().sum()".
+4. Missing values in the sex column.
+5. Nonpositive measurements (less than or equal to zero) in four numerical columns.
+6. Categories found in species and island.
+
+### Part B — Verify Your Checks Can Find Problems
+
+### Created a separate copy of five records and introduced:
+
+- One negative body mass.
+- One unexpected species name ("UnknownSpecies").
+- One duplicate row.
+
+Ran the checks again to verify that the introduced problems were detected.
+
+Note: The original "data/penguins.csv" file was not modified. Only the separate test copy was changed.
+
+### Part C — Interpret the Findings
+
+1. What is the difference between an exact duplicate row and two penguins sharing the same species?
+
+An exact duplicate row has all values identical. Two penguins can have the same species but different measurements and records.
+
+2. Why is a missing value different from an invalid negative measurement?
+
+A missing value means information is unavailable, while a negative measurement is an invalid recorded value.
+
+3. Why might dropping every row with a missing sex field be unnecessary for an analysis that uses only body measurements?
+
+Because body measurements may still be available and useful even if the sex value is missing.
+
+### Concepts Used
+
+- ".isna()"
+- ".sum()"
+- ".duplicated()"
+- Data Validation
+- Data Quality
+- Missing Values
+- DataFrame Copying
+- Data Preservation
