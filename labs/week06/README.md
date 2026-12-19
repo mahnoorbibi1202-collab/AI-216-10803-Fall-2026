@@ -70,3 +70,21 @@
 - Understanding index labels and row positions.
 - Resetting DataFrame indexes.
 
+### Task 4 — Filtering Real Record
+
+### Part A — Single Conditions
+
+1. Filtered all penguins from Biscoe Island.
+2. Selected penguins with body mass greater than or equal to 4500.
+3. Selected all Adelie penguins.
+
+### Part B — Compound Conditions
+
+1. Selected Gentoo penguins with body mass greater than or equal to 5000.
+2. Selected penguins from Dream or Biscoe Island.
+3. Selected penguins with flipper length greater than or equal to 200 and body mass less than 4500.
+
+### Part C — Safe Subset
+
+Created a copy of a filtered DataFrame and added a Boolean column named "heavy_penguin". Verified that the original DataFrame was not changed.
+
