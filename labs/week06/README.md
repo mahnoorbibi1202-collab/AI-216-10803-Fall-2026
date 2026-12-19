@@ -185,3 +185,59 @@ Because body measurements may still be available and useful even if the sex valu
 - Missing Values
 - DataFrame Copying
 - Data Preservation
+- 
+### Task 7 — Aggregation and Grouped Summaries
+
+### Part A — Overall Summaries
+
+### Calculated the following:
+
+1. Total number of penguin records.
+2. Average and median body mass.
+3. Minimum and maximum flipper length.
+4. Number of non-missing body mass records.
+
+### Part B — Frequency Tables
+
+Used ".value_counts()" to calculate:
+
+1. Number of penguins of each species.
+2. Number of observations on each island.
+3. Number of observations for each sex value, including missing values using "dropna=False".
+
+### Part C — Grouping
+
+Used "groupby()" and named "agg()" outputs to create:
+
+1. Per-species summary with record count, mean body mass, and mean flipper length.
+2. Per-island summary with observation count and mean body mass.
+3. Grouped summary by species and island with record count and mean body mass.
+
+One report was sorted by mean body mass in descending order.
+
+### Important Distinction
+
+What is the difference between ".size()" and ".count()"?
+
+".size()" counts all rows in a group, including rows with missing values.
+
+".count()" counts only non-missing values in a particular column.
+
+Therefore, their results can be different when a group contains missing numerical measurements.
+
+### Verification
+
+The species frequency counts should add up to 344 records in the original, unfiltered dataset.
+
+### Concepts Used
+
+- ".mean()"
+- ".median()"
+- ".min()"
+- ".max()"
+- ".count()"
+- ".size()"
+- ".groupby()"
+- ".agg()"
+- ".value_counts()"
+- ".sort_values()"
