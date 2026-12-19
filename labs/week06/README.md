@@ -241,3 +241,95 @@ The species frequency counts should add up to 344 records in the original, unfil
 - ".agg()"
 - ".value_counts()"
 - ".sort_values()"
+
+### Task 8 — Integrated Penguin Data Inspection & Feature Table
+
+### 1. Introduction
+
+This project is about inspecting penguin data, checking data quality, preparing useful features, and creating a summary based on species.
+
+The project uses Python and Pandas to process the original penguin dataset.
+
+### 2. Project Structure
+
+task08_penguin_pipeline/
+│
+├── main.py
+├── quality.py
+└── transform.py
+
+### 3. Files Description
+
+quality.py
+
+- Checks missing values.
+- Counts exact duplicate rows.
+- Detects invalid numerical measurements.
+
+transform.py
+
+- Creates a separate copy of the original data.
+- Removes records with missing or non-positive numerical measurements.
+- Converts body mass from grams to kilograms.
+- Calculates bill ratio.
+- Creates a species-wise summary.
+
+main.py
+
+- Loads the original CSV dataset.
+- Calls quality checking functions.
+- Prepares the feature table.
+- Creates species summaries.
+- Exports two CSV files.
+- Verifies the saved files.
+
+### 4. Engineering Questions
+
+Q1. Which fields did your program require and why?
+
+The program requires four numerical fields:
+
+- bill_length_mm
+- bill_depth_mm
+- flipper_length_mm
+- body_mass_g
+
+These fields are required because they contain the body measurements needed for numerical analysis and feature creation.
+
+Q2. Why did you preserve records with a missing sex value?
+
+I preserved records with missing sex values because sex is not required for our numerical analysis. Removing these records would cause unnecessary data loss.
+
+Q3. Why use functions and separate modules instead of one long script?
+
+Functions and separate modules make the code easier to understand, manage, test, and reuse. Each file performs a specific task.
+
+Q4. Why must raw and transformed CSVs remain distinguishable?
+
+The original CSV contains the raw data, while the transformed CSV contains cleaned data and new features. Keeping them separate protects the original dataset and makes the process reproducible.
+
+Q5. What could go wrong if future code assumes the table contains no missing values at all?
+
+The program may produce errors or incorrect results if it encounters missing values. Therefore, missing values should always be checked before processing data.
+
+Q6. If this data were used to train an ML model in Week 10, which column might be the label, and which columns might be features?
+
+The species column could be used as the label because the model would predict the penguin species.
+
+The numerical measurement columns, such as bill length, bill depth, flipper length, and body mass, could be used as features.
+
+### 5 . Expected Results
+
+Checkpoint| Expected Result
+Original dataset| 344 rows × 8 columns
+Valid numerical records| 342
+Invalid measurements| 0
+Prepared feature table| 342 rows
+Species summary| 3 rows
+
+### 6. Output Files
+
+The program creates two CSV files:
+
+1. "penguins_features.csv"
+2. "species_summary.csv"
