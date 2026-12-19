@@ -45,3 +45,28 @@
 - Python
 - Pandas
 - CSV Dataset
+### **Task 3 – Selecting Rows and Columns
+
+### **Part A – Column Selection
+
+- Selected the species column as a Series.
+- Selected species, island, and body_mass_g columns together as a DataFrame.
+- Printed the shapes and data types of both selections.
+
+### **Part B – .iloc Versus .loc
+
+- Selected the first five rows using .iloc.
+- Selected the first three rows and first two columns using .iloc.
+- Used .loc to select rows where species is equal to Gentoo.
+- Checked the index labels of the filtered result.
+- Selected the first record using its position and actual index label.
+- Created a reset-index copy using .reset_index(drop=True).
+
+#### **Concepts Learned
+
+- Selecting columns from a DataFrame.
+- Difference between Series and DataFrame.
+- Difference between .loc and .iloc.
+- Understanding index labels and row positions.
+- Resetting DataFrame indexes.
+
