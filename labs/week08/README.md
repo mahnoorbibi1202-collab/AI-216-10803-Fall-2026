@@ -113,3 +113,14 @@ Rejected rows are recorded with `observation_id`, `source_row`, and `reason`[spa
   - Value beyond observed min-max bounds: Falls outside `[0, 1]` unless clipped[span_15](start_span)[span_15](end_span)[span_16](start_span)[span_16](end_span).
   - Training vs. reuse: Future ML pipelines must fit scalers/imputers on training data only and reuse those parameters on validation/test data to prevent leakage[span_17](start_span)[span_17](end_span).
   - Why no train/test split in Week 8 EDA: This is exploratory data preparation and reproducibility, not model training or evaluation[span_18](start_span)[span_18](end_span).
+
+## Task 8 — Engineering Questions
+
+1. **Why audit before preprocessing?** Raw CSV ko bina badle dekhne ke liye taake duplicates, ID conflicts, missing values aur galat ranges ka pata chale.
+2. **Which records were excluded?** Exact duplicates, conflicting observation IDs, aur invalid/out-of-range rows exclusion log mein record huin.
+3. **Why not auto-delete repeated space_id?** Space type repeated hona normal hai; sirf conflicting/invalid records ko reason ke saath exclude kiya jata hai.
+4. **Distinguish real unusual measurement vs input error?** Domain limits (capacity, ratio 0–1, temp/noise range) aur source metadata se check karte hain.
+5. **What to preserve for reviewers?** `excluded_rows.csv`, `quality_report.json`, aur missingness flags (`*_was_missing`).
+6. **Findings affected by missingness / small sample?** Group averages aur outlier detection chhote sample aur missing noise/temp se affect ho sakte hain.
+7. **Changes before ML training?** Train/test split, leakage-free scaling/imputation (fit on train only), aur deterministic feature pipeline.
+ 
