@@ -103,3 +103,13 @@ Rejected rows are recorded with `observation_id`, `source_row`, and `reason`[spa
    - What it appears to show: Association between `temperature_c` and `occupancy_ratio` grouped by `space_type` via legend.
    - Included/excluded: Excludes pairs where `temperature_c` (or `occupancy_ratio`) is missing.
    - What it does not establish: Association does not prove causation, and synthetic campus data does not establish real-world campus behavior.
+## Task 7 — Encoding, Scaling, and Reproducibility
+
+- **Part A (Indicators):** Created `space_computer`, `space_group`, and `space_quiet` indicators while keeping `space_type` unchanged and row counts identical; no ordinal ranks were assigned[span_8](start_span)[span_8](end_span).
+- **Part B (Missingness):** Added `noise_was_missing` and `temperature_was_missing` before imputation. Kept `df_encoded` with original missingness intact and used overall medians in `df_imputed` so groups with no observed values do not produce `NaN` group medians[span_9](start_span)[span_9](end_span)[span_10](start_span)[span_10](end_span).
+- **Part C (Scaling):** Applied min-max scaling and z-score standardization to `noise_db` (after median demo imputation) with zero-division guards for constant columns[span_11](start_span)[span_11](end_span)[span_12](start_span)[span_12](end_span).
+- **Part D (Engineering Notes):**
+  - What scaling changes / does not change: Changes numeric scale and spread/center, but does not change row order, missingness indicators, or relative ranking within a column[span_13](start_span)[span_13](end_span)[span_14](start_span)[span_14](end_span).
+  - Value beyond observed min-max bounds: Falls outside `[0, 1]` unless clipped[span_15](start_span)[span_15](end_span)[span_16](start_span)[span_16](end_span).
+  - Training vs. reuse: Future ML pipelines must fit scalers/imputers on training data only and reuse those parameters on validation/test data to prevent leakage[span_17](start_span)[span_17](end_span).
+  - Why no train/test split in Week 8 EDA: This is exploratory data preparation and reproducibility, not model training or evaluation[span_18](start_span)[span_18](end_span).
