@@ -1,0 +1,15 @@
+﻿{
+"  ""source_file"": ""data/study_space_observations.csv"","
+"  ""source_rows"": 46,"
+"  ""source_columns"": 9,"
+"  ""exact_duplicate_rows"": 2,"
+"  ""exact_duplicate_excluded"": 0,"
+"  ""conflicting_id_rows"": 2,"
+"  ""invalid_unique_rows"": 15,"
+"  ""total_excluded_rows"": 17,"
+"  ""valid_unique_rows"": 29,"
+"  ""missing_noise_valid_before_fill"": 4,"
+"  ""missing_temperature_valid_before_fill"": 2,"
+"  ""outlier_flags_occupancy_ratio"": 0,"
+  "policy_notes": "Audited raw CSV first; kept first occurrence of exact duplicates and conflicting IDs; excluded invalid ranges/capacities; preserved missingness flags; saved imputed table separately."
+}
