@@ -1,0 +1,13 @@
+observation_id,source_row,reason
+OBS-020,21,unrecognized space_type 'Group Study'
+OBS-022,23,unrecognized space_type 'Group Study'
+OBS-028,29,unrecognized space_type 'Computer Lab'
+OBS-036,37,unrecognized space_type 'Computer Lab'
+OBS-037,38,occupied_seats < 0
+OBS-038,39,occupied_seats > seat_capacity
+OBS-039,40,seat_capacity must be > 0
+OBS-040,41,hour out of 0-23
+OBS-041,42,unrecognized space_type 'event'
+OBS-042,43,noise_db out of 20-100
+OBS-043,44,temperature_c out of 15-40
+OBS-044,45,invalid occupied_seats
