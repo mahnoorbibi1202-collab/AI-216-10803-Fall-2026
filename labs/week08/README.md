@@ -87,3 +87,19 @@ Rejected rows are recorded with `observation_id`, `source_row`, and `reason`[spa
 - **When is the median more informative than the mean?** When data is skewed or has extreme values (for example, a sudden spike in `noise_db` during an event), the mean gets pulled while the median stays closer to the typical observation.
 - **Why does an IQR flag not prove a value is incorrect?** A statistical flag only marks unusual spread; a high or low reading can still be a real event (such as exams, crowding, or weather), so valid rows should not be automatically dropped without domain checks.
 -
+## Task 6 — Exploratory Data Analysis Visualizations
+
+1. **Occupancy Ratio Histogram (`outputs/plots/occupancy_ratio_histogram.png`)**
+   - What it appears to show: Distribution of observed `occupancy_ratio` values across the dataset.
+   - Included/excluded: Uses observed `occupancy_ratio` values derived from valid `seat_capacity > 0` rows; missing values are excluded.
+   - What it does not establish: Does not show time-of-day trends or specific room identities.
+
+2. **Noise by Space Type Boxplot (`outputs/plots/noise_by_space_type_boxplot.png`)**
+   - What it appears to show: Spread and median comparison of observed `noise_db` across `space_type` groups.
+   - Included/excluded: Includes only rows with non-missing `noise_db` and `space_type`.
+   - What it does not establish: Does not prove whether any high reading is a sensor error or a real event.
+
+3. **Temperature vs. Occupancy Scatter (`outputs/plots/temperature_vs_occupancy_scatter.png`)**
+   - What it appears to show: Association between `temperature_c` and `occupancy_ratio` grouped by `space_type` via legend.
+   - Included/excluded: Excludes pairs where `temperature_c` (or `occupancy_ratio`) is missing.
+   - What it does not establish: Association does not prove causation, and synthetic campus data does not establish real-world campus behavior.
