@@ -1,0 +1,9 @@
+Task 4 — Questions & Answers
+​1. Why do we impute missing values?
+Most machine-learning estimators cannot handle missing (NaN) values directly, and imputing lets us keep usable rows instead of dropping them.
+​2. Why is scaling commonly used with logistic regression?
+Scaling puts numeric features on comparable ranges so gradient-based optimization converges reliably and regularization stays balanced across features.
+​3. What do precision and recall tell you?
+Precision shows how many predicted positives are actually positive, while recall shows how many actual positives the model successfully catches.
+​4. Which type of prediction error could be more serious in this maintenance scenario: a false positive or a false negative? Explain your reasoning.
+Usually a false negative is more serious because missing equipment that actually needs inspection can lead to unexpected breakdowns, safety hazards, or costly downtime, whereas a false positive only causes an extra check.
