@@ -1,0 +1,9 @@
+Task 7 — Questions & Answers
+​1. Why is there no accuracy score for this file?
+Because the file has no ground-truth needs_inspection labels to compare the predictions against.  
+​2. Why must the same fitted pipeline be used for training and inference?
+So new records go through the exact same imputers, scalers, encoders, and feature order learned during training, avoiding mismatch and train-serve skew.  
+​3. What could happen if the input columns or their meanings change?
+Predictions can fail with errors or become silently unreliable/wrong because the pipeline expects the same schema, units, and definitions it was trained on.  
+​4. Why is handle_unknown="ignore" relevant when new records contain a category not seen during training?
+It prevents the encoder from crashing on unseen categories and safely ignores/zeros them out instead.
