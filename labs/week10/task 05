@@ -1,0 +1,9 @@
+Task 5 — Questions & Answers (English)
+​1. What does ColumnTransformer do?
+It applies different preprocessing pipelines to different subsets of columns (numeric vs. categorical) in parallel and merges their outputs into one feature matrix.
+​2. Why do we use handle_unknown="ignore"?
+So that if the test set or future data contains a category unseen during training, the encoder does not crash and safely ignores/zeros it out.
+​3. Why is it useful to place preprocessing and the estimator inside one pipeline?
+It keeps transformations and modeling in one reproducible workflow, prevents manual mismatch between train and test steps, and simplifies deployment.
+​4. Why is fitting an imputer or encoder on the full dataset before splitting a poor practice?
+It causes data leakage because statistics (like medians, scalers, or categories) from the test set leak into training, giving an unrealistically optimistic evaluation.
