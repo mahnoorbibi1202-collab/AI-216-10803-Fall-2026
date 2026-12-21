@@ -1,0 +1,7 @@
+​Task 8 — Questions & Answers
+​1. What is the benefit of saving the complete pipeline instead of only the classifier?
+It keeps imputers, scalers, encoders, and the model together so preprocessing and inference stay identical without re-running training.
+​2. Why should the model file be used with compatible versions of its Python dependencies?
+Serialized scikit-learn/Python objects can fail to load or behave differently across incompatible library versions.
+​3. What information should accompany a saved model so another developer can use it correctly?
+Expected input columns and data types, target meaning, training metrics/date, Python & library versions, and a short usage/inference example.
