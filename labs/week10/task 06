@@ -1,0 +1,14 @@
+MODEL           ACCURACY          PRECISION (CASS 1)         RECALL (CLASS 1)            F1-SCORE (CLASS 1)
+Baseline         0.67                 0.00                      0.00                          0.00
+Logistic         0.73                 0.67                      0.38                          0.48
+Regression
+Decision         0.67                 0.50                      0.50                          0.50
+Tree
+
+Task 6 — Questions & Answers
+​1. Which model performed better on the test set?
+Logistic regression performed best overall on the test set with the highest accuracy (0.73) and F1-score for class 1 (0.48), though Decision tree had higher recall for class 1 (0.50 vs. 0.38).  
+​2. Did the model with higher accuracy also have higher recall?
+No. Logistic regression had higher accuracy (0.73 vs. 0.67), but Decision tree had higher class 1 recall (0.50 vs. 0.38).  
+​3. Why should model selection consider the problem's costs and not just one metric?
+Different errors carry different operational and safety costs—in maintenance, missing a needed inspection (false negative) can lead to equipment failure or downtime, so recall/F1 and error costs matter alongside accuracy.
