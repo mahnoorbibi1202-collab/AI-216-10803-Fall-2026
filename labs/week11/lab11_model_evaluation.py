@@ -1,39 +1,67 @@
+
+from pathlib import Path
 import pandas as pd
 
-# Load dataset
-df = pd.read_csv("data/Lab11_equipment_inspections.csv")
+DATA_PATH = Path(__file__).parent / "data" / "Lab11_equipment_inspections.csv"
 
-# Dataset information
-print("Dataset Shape:")
-print(df.shape)
+TARGET = "needs_inspection"
+ID_COLUMN = "record_id"
 
-print("\nFirst Five Rows:")
-print(df.head())
 
-print("\nColumn Names:")
-print(df.columns.tolist())
+def load_and_audit_data():
 
-print("\nData Types:")
-print(df.dtypes)
+    # Load dataset
+    data = pd.read_csv(DATA_PATH)
 
-# Missing values
-print("\nMissing Values:")
-print(df.isnull().sum())
+    # Dataset shape
+    print("\nDataset Shape:")
+    print(data.shape)
 
-# Target distribution
-print("\nTarget Class Counts:")
-print(df["needs_inspection"].value_counts())
+    # First five rows
+    print("\nFirst Five Rows:")
+    print(data.head())
 
-# Target percentages
-print("\nTarget Percentages:")
-print(df["needs_inspection"].value_counts(normalize=True) * 100)
+    # Column names and data types
+    print("\nData Types:")
+    print(data.dtypes)
 
-# Separate features and target
-X = df.drop(columns=["record_id", "needs_inspection"])
-y = df["needs_inspection"]
+    # Missing values
+    print("\nMissing Values:")
+    print(data.isnull().sum())
 
-print("\nFeature Matrix Shape:")
-print(X.shape)
+    # Target class counts
+    print("\nTarget Class Counts:")
+    print(data[TARGET].value_counts().sort_index())
 
-print("\nTarget Shape:")
-print(y.shape)
+    # Target percentages
+    print("\nTarget Percentages:")
+    print(data[TARGET].value_counts(normalize=True).sort_index() * 100)
+
+    # Numeric features
+    numeric_features = data.drop(
+        columns=[TARGET, ID_COLUMN]
+    ).select_dtypes(include="number").columns.tolist()
+
+    print("\nNumeric Features:")
+    print(numeric_features)
+
+    # Categorical features
+    categorical_features = data.drop(
+        columns=[TARGET, ID_COLUMN]
+    ).select_dtypes(include=["object", "category"]).columns.tolist()
+
+    print("\nCategorical Features:")
+    print(categorical_features)
+
+    # Separate X and y
+    X = data.drop(columns=[TARGET, ID_COLUMN])
+    y = data[TARGET]
+
+    print("\nX Shape:", X.shape)
+    print("y Shape:", y.shape)
+
+    return X, y
+
+
+if __name__ == "__main__":
+    X, y = load_and_audit_data()
